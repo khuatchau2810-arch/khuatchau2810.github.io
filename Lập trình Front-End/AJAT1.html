@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 1 AJAX</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>DANH SÁCH SINH VIÊN</h2>
+
+    <button id="loadData">Tải dữ liệu</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Họ tên</th>
+                <th>Email</th>
+                <th>Lớp</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentList">
+
+        </tbody>
+    </table>
+
+<script>
+
+const API_URL = "YOUR_API_URL";
+
+$("#loadData").click(function () {
+
+    $.ajax({
+        url: API_URL,
+        method: "GET",
+
+        success: function (data) {
+
+            let html = "";
+
+            data.forEach(function (student) {
+
+                html += `
+                    <tr>
+                        <td>${student.id}</td>
+                        <td>${student.name}</td>
+                        <td>${student.email}</td>
+                        <td>${student.class}</td>
+                    </tr>
+                `;
+            });
+
+            $("#studentList").html(html);
+        },
+
+        error: function () {
+            alert("Lỗi tải dữ liệu");
+        }
+    });
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 2 AJAX</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<h2>THÊM SINH VIÊN</h2>
+
+<form id="studentForm">
+
+    <p>
+        Họ tên:
+        <input type="text" id="name">
+    </p>
+
+    <p>
+        Email:
+        <input type="email" id="email">
+    </p>
+
+    <p>
+        Lớp:
+        <input type="text" id="class">
+    </p>
+
+    <button type="submit">Thêm mới</button>
+
+</form>
+
+<hr>
+
+<h3>DANH SÁCH</h3>
+
+<ul id="listStudent"></ul>
+
+<script>
+
+const API_URL = "YOUR_API_URL";
+
+$("#studentForm").submit(function (e) {
+
+    e.preventDefault();
+
+    let student = {
+        name: $("#name").val(),
+        email: $("#email").val(),
+        class: $("#class").val()
+    };
+
+    $.ajax({
+        url: API_URL,
+        method: "POST",
+        data: student,
+
+        success: function (data) {
+
+            alert("Thêm thành công");
+
+            $("#listStudent").append(`
+                <li>
+                    ${data.name} - ${data.email} - ${data.class}
+                </li>
+            `);
+
+            $("#studentForm")[0].reset();
+        },
+
+        error: function () {
+            alert("Lỗi thêm dữ liệu");
+        }
+    });
+
+});
+
+</script>
+
+</body>
+</html>

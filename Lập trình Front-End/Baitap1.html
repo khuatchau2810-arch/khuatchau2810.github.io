@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Bộ Đếm jQuery</title>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#ffffff;
+    }
+
+    .counter-box{
+      width:720px;
+      padding:40px;
+
+      /* Viền xung quanh */
+      border:4px solid #dcdcdc;
+
+      border-radius:20px;
+      text-align:center;
+      background:white;
+
+      /* Đổ bóng */
+      box-shadow:0 10px 25px rgba(0,0,0,0.1);
+
+      transition:0.3s;
+    }
+
+    /* Hover đẹp hơn */
+    .counter-box:hover{
+      border-color:#3498db;
+      box-shadow:0 15px 35px rgba(52,152,219,0.2);
+    }
+
+    h1{
+      margin-bottom:25px;
+      font-size:38px;
+      color:#333;
+    }
+
+    #count{
+      font-size:90px;
+      font-weight:bold;
+      margin-bottom:35px;
+      transition:0.3s;
+      color:#7f8c8d;
+    }
+
+    /* Nút nằm ngang */
+    .buttons{
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    button{
+      padding:15px 25px;
+      border:none;
+      border-radius:12px;
+      font-size:18px;
+      font-weight:bold;
+      color:white;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      transform:translateY(-3px);
+      opacity:0.9;
+    }
+
+    button:active{
+      transform:scale(0.95);
+    }
+
+    /* Tăng */
+    .increase{
+      background:#2ecc71;
+    }
+
+    /* Tăng 10 */
+    .increase10{
+      background:#3498db;
+    }
+
+    /* Giảm */
+    .decrease{
+      background:#e74c3c;
+    }
+
+    /* Reset */
+    .reset{
+      background:#7f8c8d;
+    }
+
+    .footer{
+      margin-top:25px;
+      color:#777;
+      font-size:14px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="counter-box">
+
+    <h1> Bộ Đếm Tương Tác </h1>
+
+    <div id="count">0</div>
+
+    <div class="buttons">
+
+      <button class="increase">Tăng +1</button>
+
+      <button class="increase10">Tăng +10</button>
+
+      <button class="decrease">Giảm -1</button>
+
+      <button class="reset">Đặt lại</button>
+
+    </div>
+
+    <div class="footer">
+      jQuery Counter Demo
+    </div>
+
+  </div>
+
+  <script>
+
+    let count = 0;
+
+    // Hàm cập nhật số
+    function updateCounter(){
+
+      $("#count").fadeOut(100,function(){
+
+        $(this).text(count);
+
+        // > 0 => xanh lá
+        if(count > 0){
+          $(this).css("color","#2ecc71");
+        }
+
+        // < 0 => đỏ
+        else if(count < 0){
+          $(this).css("color","#e74c3c");
+        }
+
+        // = 0 => xám
+        else{
+          $(this).css("color","#7f8c8d");
+        }
+
+        $(this).fadeIn(120);
+
+      });
+
+    }
+
+    // Tăng 1
+    $(".increase").click(function(){
+
+      count++;
+
+      updateCounter();
+
+    });
+
+    // Tăng 10
+    $(".increase10").click(function(){
+
+      count += 10;
+
+      updateCounter();
+
+    });
+
+    // Giảm 1
+    $(".decrease").click(function(){
+
+      count--;
+
+      updateCounter();
+
+    });
+
+    // Reset
+    $(".reset").click(function(){
+
+      count = 0;
+
+      updateCounter();
+
+    });
+
+  </script>
+
+</body>
+</html>

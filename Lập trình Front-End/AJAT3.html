@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD AJAX</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td{
+            border:1px solid black;
+            padding:10px;
+        }
+
+        input{
+            margin:5px;
+        }
+
+    </style>
+</head>
+<body>
+
+<h2>QUẢN LÝ SINH VIÊN</h2>
+
+<input type="hidden" id="studentId">
+
+<input type="text" id="name" placeholder="Họ tên">
+<input type="email" id="email" placeholder="Email">
+<input type="text" id="class" placeholder="Lớp">
+
+<button id="saveBtn">Lưu</button>
+
+<table>
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Lớp</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+
+    <tbody id="studentTable">
+
+    </tbody>
+
+</table>
+
+<script>
+
+const API_URL = "YOUR_API_URL";
+
+
+// LOAD DATA
+function loadStudents(){
+
+    $.ajax({
+        url: API_URL,
+        method: "GET",
+
+        success: function(data){
+
+            let html = "";
+
+            data.forEach(function(student){
+
+                html += `
+                    <tr>
+                        <td>${student.id}</td>
+                        <td>${student.name}</td>
+                        <td>${student.email}</td>
+                        <td>${student.class}</td>
+
+                        <td>
+
+                            <button onclick="editStudent(
+                                '${student.id}',
+                                '${student.name}',
+                                '${student.email}',
+                                '${student.class}'
+                            )">
+                                Sửa
+                            </button>
+
+                            <button onclick="deleteStudent('${student.id}')">
+                                Xóa
+                            </button>
+
+                        </td>
+                    </tr>
+                `;
+            });
+
+            $("#studentTable").html(html);
+        }
+    });
+}
+
+loadStudents();
+
+
+// SAVE (ADD + UPDATE)
+
+$("#saveBtn").click(function(){
+
+    let id = $("#studentId").val();
+
+    let student = {
+        name: $("#name").val(),
+        email: $("#email").val(),
+        class: $("#class").val()
+    };
+
+    // UPDATE
+    if(id){
+
+        $.ajax({
+            url: API_URL + "/" + id,
+            method: "PUT",
+            data: student,
+
+            success: function(){
+
+                alert("Cập nhật thành công");
+
+                loadStudents();
+
+                resetForm();
+            }
+        });
+
+    }
+
+    // ADD
+    else{
+
+        $.ajax({
+            url: API_URL,
+            method: "POST",
+            data: student,
+
+            success: function(){
+
+                alert("Thêm thành công");
+
+                loadStudents();
+
+                resetForm();
+            }
+        });
+
+    }
+
+});
+
+
+// EDIT
+
+function editStudent(id, name, email, className){
+
+    $("#studentId").val(id);
+
+    $("#name").val(name);
+
+    $("#email").val(email);
+
+    $("#class").val(className);
+}
+
+// DELETE
+
+function deleteStudent(id){
+
+    if(confirm("Bạn có chắc muốn xóa?")){
+
+        $.ajax({
+            url: API_URL + "/" + id,
+            method: "DELETE",
+
+            success: function(){
+
+                alert("Xóa thành công");
+
+                loadStudents();
+            }
+        });
+
+    }
+
+}
+
+
+// RESET FORM
+
+function resetForm(){
+
+    $("#studentId").val("");
+
+    $("#name").val("");
+
+    $("#email").val("");
+
+    $("#class").val("");
+}
+
+</script>
+
+</body>
+</html>

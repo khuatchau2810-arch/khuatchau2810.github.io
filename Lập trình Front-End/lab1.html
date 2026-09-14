@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 01 - jQuery Effects</title>
+
+    <!-- Nhúng jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body{
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+            background: #f5f5f5;
+        }
+
+        .box{
+            width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 10px;
+            display: none;
+        }
+
+        button{
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #2196F3;
+            color: white;
+            font-size: 14px;
+        }
+
+        button:hover{
+            background: #0b7dda;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Hiệu ứng giao diện với jQuery</h2>
+
+    <!-- Cụm nút điều khiển -->
+    <div>
+        <button id="show">Fade In</button>
+        <button id="hide">Fade Out</button>
+        <button id="toggle">Slide Toggle</button>
+    </div>
+
+    <!-- Khối nội dung -->
+    <div class="box">
+        Đây là khối nội dung sử dụng hiệu ứng jQuery.
+    </div>
+   
+    <script>
+        $(document).ready(function(){
+
+            // Hiện nội dung bằng hiệu ứng mờ dần
+            $("#show").click(function(){
+                $(".box").fadeIn(1000);
+            });
+
+            // Ẩn nội dung bằng hiệu ứng mờ dần
+            $("#hide").click(function(){
+                $(".box").fadeOut(1000);
+            });
+
+            // Trượt lên xuống
+            $("#toggle").click(function(){
+                $(".box").slideToggle(1000);
+            });
+
+        });
+    </script>
+
+</body>
+</html>

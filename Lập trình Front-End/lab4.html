@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lab 04 - HTML CSS JS jQuery</title>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            min-height: 100vh;
+        }
+
+        /* NAVIGATION */
+
+        nav{
+            background: #222;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+        }
+
+        nav a{
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        nav a:hover{
+            background: #007bff;
+        }
+
+        /* PAGE */
+
+        .page{
+            display: none;
+            padding: 30px;
+        }
+
+        .active{
+            display: block;
+        }
+
+        .container{
+            width: 90%;
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        h1,h2{
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        /* HOME */
+
+        .profile{
+            text-align: center;
+        }
+
+        .profile img{
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #007bff;
+            margin-bottom: 20px;
+        }
+
+        .profile p{
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* FORM */
+
+        form{
+            display: grid;
+            gap: 15px;
+        }
+
+        input,
+        select,
+        textarea{
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus{
+            border-color: #007bff;
+            outline: none;
+        }
+
+        button{
+            padding: 12px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        button:hover{
+            background: #0056b3;
+        }
+
+        /* TABLE */
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th,
+        table td{
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: center;
+        }
+
+        table th{
+            background: #007bff;
+            color: white;
+        }
+
+        /* CODE */
+
+        .code-box{
+            background: #222;
+            color: #00ff88;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .note{
+            margin-top: 20px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-left: 5px solid #007bff;
+            border-radius: 8px;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:768px){
+
+            nav{
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .container{
+                width: 95%;
+            }
+
+            table{
+                font-size: 12px;
+            }
+
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <a href="#" data-page="home">Trang Chủ</a>
+        <a href="#" data-page="manage">Trang Quản Lý</a>
+        <a href="#" data-page="challenge">Thử Thách Lập Trình</a>
+    </nav>
+
+    <!-- TRANG CHỦ -->
+
+    <section id="home" class="page active">
+
+        <div class="container">
+
+            <div class="profile">
+
+                <!-- Thay ảnh nếu muốn -->
+                <img src="https://i.pinimg.com/736x/b7/91/44/b79144e03dc4996ce319ff59118caf65.jpg" alt="avatar">
+
+                <h1>Nguyễn Văn A</h1>
+
+                <p>
+                    Xin chào! Tôi là sinh viên ngành Công nghệ thông tin.
+                    Tôi yêu thích lập trình Web và đang học HTML, CSS,
+                    JavaScript và jQuery để xây dựng giao diện hiện đại.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TRANG QUẢN LÝ -->
+
+    <section id="manage" class="page">
+
+        <div class="container">
+
+            <h2>Đăng Ký Thành Viên</h2>
+
+            <form id="memberForm">
+
+                <input type="text" id="studentId"
+                    placeholder="Mã sinh viên">
+
+                <input type="text" id="fullname"
+                    placeholder="Họ và tên">
+
+                <input type="date" id="birthday">
+
+                <select id="gender">
+                    <option>Nam</option>
+                    <option>Nữ</option>
+                </select>
+
+                <input type="text" id="phone"
+                    placeholder="Số điện thoại">
+
+                <input type="email" id="email"
+                    placeholder="Email">
+
+                <textarea id="purpose" rows="4"
+                    placeholder="Mục đích vào cộng đồng"></textarea>
+
+                <button type="submit">
+                    Đăng Ký
+                </button>
+
+            </form>
+
+            <!-- TABLE -->
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>MSSV</th>
+                        <th>Họ Tên</th>
+                        <th>Ngày Sinh</th>
+                        <th>Giới Tính</th>
+                        <th>SĐT</th>
+                        <th>Email</th>
+                        <th>Mục Đích</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="tableBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- TRANG THỬ THÁCH -->
+
+    <section id="challenge" class="page">
+
+        <div class="container">
+
+            <h2>Thuật Toán Bubble Sort</h2>
+
+            <div class="code-box">
+
+<pre>
+function bubbleSort(arr){
+
+    for(let i = 0; i < arr.length - 1; i++){
+
+        for(let j = 0; j < arr.length - i - 1; j++){
+
+            if(arr[j] > arr[j + 1]){
+
+                let temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+
+            }
+
+        }
+
+    }
+
+    return arr;
+}
+
+console.log(bubbleSort([5,2,8,1,3]));
+</pre>
+
+            </div>
+
+            <div class="note">
+
+                <h3>Giải thích thuật toán</h3>
+
+                <p>
+                    Bubble Sort là thuật toán sắp xếp nổi bọt.
+                    Thuật toán hoạt động bằng cách so sánh
+                    từng cặp phần tử liền kề.
+                </p>
+
+                <p>
+                    Nếu phần tử trước lớn hơn phần tử sau
+                    thì đổi chỗ cho nhau.
+                    Sau mỗi vòng lặp,
+                    phần tử lớn nhất sẽ nổi lên cuối mảng.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // NAVIGATION
+
+        $("nav a").click(function(){
+
+            let page = $(this).data("page");
+
+            $(".page").removeClass("active").hide();
+
+            $("#" + page)
+                .fadeIn(500)
+                .addClass("active");
+
+        });
+
+        // FORM
+
+        $("#memberForm").submit(function(e){
+
+            e.preventDefault();
+
+            // Lấy dữ liệu
+
+            let studentId = $("#studentId").val();
+            let fullname = $("#fullname").val();
+            let birthday = $("#birthday").val();
+            let gender = $("#gender").val();
+            let phone = $("#phone").val();
+            let email = $("#email").val();
+            let purpose = $("#purpose").val();
+
+            // Tạo dòng
+
+            let row = `
+                <tr>
+                    <td>${studentId}</td>
+                    <td>${fullname}</td>
+                    <td>${birthday}</td>
+                    <td>${gender}</td>
+                    <td>${phone}</td>
+                    <td>${email}</td>
+                    <td>${purpose}</td>
+                </tr>
+            `;
+
+            // MSSV chẵn -> đầu bảng
+            // MSSV lẻ -> cuối bảng
+
+            if(parseInt(studentId.slice(-1)) % 2 === 0){
+
+                $("#tableBody").prepend(row);
+
+            }
+            else{
+
+                $("#tableBody").append(row);
+
+            }
+
+            // Reset form
+
+            $("#memberForm")[0].reset();
+
+        });
+
+    </script>
+
+</body>
+</html>

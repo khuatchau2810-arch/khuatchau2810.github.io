@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 03 - To Do List</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .todo-container{
+            width: 500px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .input-group{
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input{
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button{
+            border: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+            transition: 0.3s;
+        }
+
+        #addBtn{
+            background: #007bff;
+        }
+
+        #addBtn:hover{
+            background: #0056b3;
+        }
+
+        ul{
+            list-style: none;
+        }
+
+        li{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        li.completed span{
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .action-buttons{
+            display: flex;
+            gap: 8px;
+        }
+
+        .done-btn{
+            background: #28a745;
+        }
+
+        .delete-btn{
+            background: #dc3545;
+        }
+
+        .done-btn:hover{
+            background: #1e7e34;
+        }
+
+        .delete-btn:hover{
+            background: #bd2130;
+        }
+
+        .error{
+            color: red;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="todo-container">
+
+        <h2>Quản Lý Công Việc</h2>
+
+        <!-- Ô nhập -->
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Nhập công việc...">
+            <button id="addBtn">Thêm</button>
+        </div>
+
+        <!-- Thông báo lỗi -->
+        <div class="error" id="error"></div>
+
+        <!-- Danh sách công việc -->
+        <ul id="taskList"></ul>
+
+    </div>
+
+    <script>
+
+        // Mảng đối tượng công việc
+        let tasks = [];
+
+        // DOM
+        const taskInput = document.getElementById("taskInput");
+        const addBtn = document.getElementById("addBtn");
+        const taskList = document.getElementById("taskList");
+        const error = document.getElementById("error");
+
+        // Event thêm công việc
+        addBtn.addEventListener("click", addTask);
+
+        // Hàm thêm công việc
+        function addTask(){
+
+            let taskName = taskInput.value.trim();
+
+            // Kiểm tra rỗng
+            if(taskName === ""){
+                error.innerText = "Vui lòng nhập công việc!";
+                return;
+            }
+
+            error.innerText = "";
+
+            // Tạo object công việc
+            let task = {
+                id: Date.now(),
+                name: taskName,
+                completed: false
+            };
+
+            // Thêm vào mảng
+            tasks.push(task);
+
+            // Render lại danh sách
+            renderTasks();
+
+            // Xóa input
+            taskInput.value = "";
+        }
+
+        // Hàm hiển thị danh sách
+        function renderTasks(){
+
+            // Xóa danh sách cũ
+            taskList.innerHTML = "";
+
+            // Duyệt mảng
+            tasks.forEach(task => {
+
+                // Tạo thẻ li
+                const li = document.createElement("li");
+
+                // Nếu hoàn thành
+                if(task.completed){
+                    li.classList.add("completed");
+                }
+
+                // Nội dung công việc
+                const span = document.createElement("span");
+                span.innerText = task.name;
+
+                // Nhóm nút
+                const actionDiv = document.createElement("div");
+                actionDiv.classList.add("action-buttons");
+
+                // Nút hoàn thành
+                const doneBtn = document.createElement("button");
+                doneBtn.innerText = "Done";
+                doneBtn.classList.add("done-btn");
+
+                // Event hoàn thành
+                doneBtn.addEventListener("click", function(){
+                    task.completed = !task.completed;
+                    renderTasks();
+                });
+
+                // Nút xóa
+                const deleteBtn = document.createElement("button");
+                deleteBtn.innerText = "Xóa";
+                deleteBtn.classList.add("delete-btn");
+
+                // Event xóa
+                deleteBtn.addEventListener("click", function(){
+                    tasks = tasks.filter(t => t.id !== task.id);
+                    renderTasks();
+                });
+
+                // Gắn nút vào nhóm
+                actionDiv.appendChild(doneBtn);
+                actionDiv.appendChild(deleteBtn);
+
+                // Gắn vào li
+                li.appendChild(span);
+                li.appendChild(actionDiv);
+
+                // Gắn vào ul
+                taskList.appendChild(li);
+
+            });
+        }
+
+    </script>
+
+</body>
+</html>

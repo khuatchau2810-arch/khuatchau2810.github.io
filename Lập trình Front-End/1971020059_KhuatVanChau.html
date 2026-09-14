@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quản Lý Điểm Thi Đại Học</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            background: #f4f7fb;
+            font-family: "Segoe UI", sans-serif;
+            min-height: 100vh;
+            padding-bottom: 70px;
+        }
+
+        .main-wrapper {
+            padding: 30px;
+        }
+
+        .card-custom {
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            background: white;
+        }
+
+        .form-title,
+        .table-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0d6efd;
+            margin-bottom: 20px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .btn-blue {
+            background: #0d6efd;
+        }
+
+        .btn-green {
+            background: #198754;
+        }
+
+        table th {
+            background: #0d6efd !important;
+            color: white !important;
+        }
+
+        .avg-row {
+            background: #e8f4ff !important;
+            font-weight: bold;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #212529;
+            color: white;
+            text-align: center;
+            padding: 14px;
+            font-weight: 500;
+            z-index: 999;
+        }
+
+        .delete-btn {
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .main-wrapper {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid main-wrapper">
+    <div class="row g-4">
+
+        <!-- FORM NHẬP -->
+        <div class="col-lg-4 col-12">
+            <div class="card-custom p-4">
+
+                <div class="form-title">
+                    Nhập Điểm Học Phần
+                </div>
+
+                <form id="formDiem_22123456">
+
+                    <div class="mb-3">
+                        <label class="form-label">Tên học phần</label>
+                        <input type="text" id="tenHocPhan_22123456" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Số tín chỉ</label>
+                        <input type="number" id="soTinChi_22123456" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Điểm thi</label>
+                        <input type="number" step="0.1" id="diemThi_22123456" class="form-control">
+                    </div>
+
+                    <button type="submit"
+                            id="btnNhapDiem_22123456"
+                            class="btn-submit">
+                        Nhập Điểm
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+        <!-- BẢNG HIỂN THỊ -->
+        <div class="col-lg-8 col-12">
+            <div class="card-custom p-4">
+
+                <div class="table-title">
+                    Danh Sách Điểm Thi
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover align-middle text-center">
+
+                        <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Học Phần</th>
+                            <th>Tín Chỉ</th>
+                            <th>Điểm</th>
+                            <th>Hành Động</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="tableBody_22123456">
+
+                        </tbody>
+
+                        <tfoot>
+                        <tr class="avg-row">
+                            <td colspan="3">Điểm Trung Bình</td>
+                            <td id="diemTB_22123456">0</td>
+                            <td>-</td>
+                        </tr>
+                        </tfoot>
+
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    Người thực hiện: Nguyễn Văn A - 22123456
+</footer>
+
+<script>
+
+    /*
+    ============================================
+    KHAI BÁO MẢNG LƯU DỮ LIỆU
+    ============================================
+    */
+    let danhSachDiem_22123456 = [];
+
+
+
+    /*
+    ============================================
+    HÀM TÍNH TỔNG CHỮ SỐ MSSV
+    MSSV: 22123456
+    2+2+1+2+3+4+5+6 = 25 (Lẻ)
+    => Button màu xanh lá
+    ============================================
+    */
+    const xuLyMauNut_22123456 = () => {
+
+        const maSinhVien = "22123456";
+
+        const tongChuSo = maSinhVien
+            .split("")
+            .reduce((tong, kyTu) => tong + Number(kyTu), 0);
+
+        const btn = $("#btnNhapDiem_22123456");
+
+        if (tongChuSo % 2 === 0) {
+            btn.addClass("btn-blue");
+        } else {
+            btn.addClass("btn-green");
+        }
+    };
+
+
+
+    /*
+    ============================================
+    HÀM HIỂN THỊ DANH SÁCH RA BẢNG
+    ============================================
+    */
+    const renderBangDiem_22123456 = () => {
+
+        $("#tableBody_22123456").html("");
+
+        danhSachDiem_22123456.forEach((monHoc, index) => {
+
+            const row = `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${monHoc.tenHocPhan}</td>
+                    <td>${monHoc.soTinChi}</td>
+                    <td>${monHoc.diemThi}</td>
+
+                    <td>
+                        <button class="btn btn-danger delete-btn btnXoa_22123456">
+                            Xóa
+                        </button>
+                    </td>
+                </tr>
+            `;
+
+            $("#tableBody_22123456").append(row);
+        });
+
+        tinhDiemTrungBinh_22123456();
+    };
+
+
+
+    /*
+    ============================================
+    HÀM TÍNH ĐIỂM TRUNG BÌNH
+    BẮT BUỘC SỬ DỤNG reduce()
+    ============================================
+
+    reduce() gồm:
+    - accumulator (tong): biến tích lũy giá trị
+    - currentValue (monHoc): phần tử hiện tại trong mảng
+    - 0: giá trị khởi tạo ban đầu
+
+    ============================================
+    */
+    const tinhDiemTrungBinh_22123456 = () => {
+
+        if (danhSachDiem_22123456.length === 0) {
+            $("#diemTB_22123456").text("0");
+            return;
+        }
+
+        const tongDiem = danhSachDiem_22123456.reduce(
+            (tong, monHoc) => tong + Number(monHoc.diemThi),
+            0
+        );
+
+        const diemTB = tongDiem / danhSachDiem_22123456.length;
+
+        $("#diemTB_22123456").text(diemTB.toFixed(2));
+    };
+
+
+
+    /*
+    ============================================
+    XỬ LÝ SUBMIT FORM
+    Sử dụng Arrow Function
+    ============================================
+    */
+    $("#formDiem_22123456").on("submit", (event) => {
+
+        event.preventDefault();
+
+        const tenHocPhan = $("#tenHocPhan_22123456").val().trim();
+        const soTinChi = $("#soTinChi_22123456").val().trim();
+        const diemThi = $("#diemThi_22123456").val().trim();
+
+
+        /*
+        ============================================
+        KIỂM TRA DỮ LIỆU
+        ============================================
+        */
+        if (
+            tenHocPhan === "" ||
+            soTinChi === "" ||
+            diemThi === ""
+        ) {
+            alert("Vui lòng nhập đầy đủ thông tin!");
+            return;
+        }
+
+        if (diemThi < 0 || diemThi > 10) {
+            alert("Điểm phải nằm trong thang điểm 10!");
+            return;
+        }
+
+
+        /*
+        ============================================
+        TẠO OBJECT MÔN HỌC
+        ============================================
+        */
+        const monHoc_22123456 = {
+            tenHocPhan,
+            soTinChi,
+            diemThi
+        };
+
+
+        /*
+        ============================================
+        THÊM DỮ LIỆU VÀO MẢNG
+        ============================================
+        */
+        danhSachDiem_22123456.push(monHoc_22123456);
+
+
+        /*
+        ============================================
+        RENDER LẠI GIAO DIỆN
+        ============================================
+        */
+        renderBangDiem_22123456();
+
+
+        /*
+        ============================================
+        RESET FORM
+        ============================================
+        */
+        $("#formDiem_22123456")[0].reset();
+
+    });
+
+
+
+
+    /*
+    ============================================
+    XỬ LÝ XÓA DÒNG
+    Áp dụng hiệu ứng jQuery trước khi xóa
+    ============================================
+    */
+    $(document).on("click", ".btnXoa_22123456", function () {
+
+        const row = $(this).closest("tr");
+
+        const index = row.index();
+
+        /*
+        ============================================
+        HIỆU ỨNG FADEOUT
+        ============================================
+        */
+        row.fadeOut(400, function () {
+
+            danhSachDiem_22123456.splice(index, 1);
+
+            renderBangDiem_22123456();
+        });
+
+    });
+
+
+
+
+    /*
+    ============================================
+    CHẠY KHI TRANG LOAD
+    ============================================
+    */
+    $(document).ready(() => {
+
+        xuLyMauNut_22123456();
+
+    });
+
+</script>
+
+</body>
+</html>
